@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify &amp; YouTube Official Ad ROI Calculator</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 680px; margin: 2rem auto; padding: 0 1rem; color: #111827; line-height: 1.5; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; margin-top: 1rem; background: #f9fafb; }
+    label { display: block; font-weight: 600; margin-top: 0.75rem; font-size: 0.9rem; }
+    input { width: 100%; box-sizing: border-box; padding: 0.5rem; margin-top: 0.25rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
+    button { margin-top: 1rem; padding: 0.6rem 1.2rem; background: #111827; color: #ffffff; border: 0; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1rem; }
+    .metric { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 0.75rem; }
+    .metric span { display: block; font-size: 0.8rem; color: #6b7280; }
+    .metric strong { font-size: 1.15rem; }
+    .verdict { margin-top: 1rem; padding: 0.75rem; border-radius: 6px; background: #eef2ff; font-weight: 500; }
+    footer { margin-top: 1.5rem; font-size: 0.85rem; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <h1>Spotify &amp; YouTube Official Ad ROI Calculator</h1>
+  <p>Calculate Save-to-Listener Ratio, Streams per Listener, and Cost per Engaged Save using Spotify for Artists and YouTube Studio campaign data.</p>
+
+  <div class="card">
+    <label for="spend">Ad Spend (USD)</label>
+    <input id="spend" type="number" min="0" step="0.01" value="150" />
+
+    <label for="listeners">Unique Listeners / Viewers</label>
+    <input id="listeners" type="number" min="1" step="1" value="1200" />
+
+    <label for="streams">Total Streams / Views</label>
+    <input id="streams" type="number" min="0" step="1" value="2880" />
+
+    <label for="saves">Track Saves / Library Adds</label>
+    <input id="saves" type="number" min="0" step="1" value="300" />
+
+    <button id="calcBtn" type="button">Calculate Metrics</button>
+
+    <div class="metrics">
+      <div class="metric"><span>Save-to-Listener</span><strong id="saveRate">25.0%</strong></div>
+      <div class="metric"><span>Streams / Listener</span><strong id="streamsPerListener">2.40x</strong></div>
+      <div class="metric"><span>Cost / Save</span><strong id="costPerSave">$0.50</strong></div>
+    </div>
+    <div class="verdict" id="verdict">Healthy engagement: meets both >= 20% Save-to-Listener and >= 2.0x Streams/Listener benchmarks.</div>
+  </div>
+
+  <footer>
+    Methodology reference: <a href="https://audienceplan.com/blog/measure-spotify-youtube-music-promotion-roi-2027" rel="noopener noreferrer">Measuring Spotify &amp; YouTube Music Promotion ROI (2027)</a>
+  </footer>
+
+  <script>
+    function calculate() {
+      const spend = Math.max(0, parseFloat(document.getElementById('spend').value) || 0);
+      const listeners = Math.max(1, parseFloat(document.getElementById('listeners').value) || 1);
+      const streams = Math.max(0, parseFloat(document.getElementById('streams').value) || 0);
+      const saves = Math.max(0, parseFloat(document.getElementById('saves').value) || 0);
+
+      const savePct = (saves / listeners) * 100;
+      const spl = streams / listeners;
+      const cps = saves > 0 ? spend / saves : 0;
+
+      document.getElementById('saveRate').textContent = savePct.toFixed(1) + '%';
+      document.getElementById('streamsPerListener').textContent = spl.toFixed(2) + 'x';
+      document.getElementById('costPerSave').textContent = saves > 0 ? '$' + cps.toFixed(2) : 'N/A';
+
+      let msg = 'Needs optimization: check ad targeting or creative hook.';
+      if (savePct >= 20 && spl >= 2.0) {
+        msg = 'Healthy engagement: meets both >= 20% Save-to-Listener and >= 2.0x Streams/Listener benchmarks.';
+      } else if (savePct >= 20 || spl >= 2.0) {
+        msg = 'Partial benchmark match: one core engagement signal is strong; review retention or save CTA.';
+      }
+      document.getElementById('verdict').textContent = msg;
+    }
+    document.getElementById('calcBtn').addEventListener('click', calculate);
+    calculate();
+  </script>
+</body>
+</html>
