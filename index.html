@@ -3,78 +3,711 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spotify &amp; YouTube Official Ad ROI Calculator</title>
+  <title>Spotify &amp; YouTube Official Ad ROI Calculator (2027) | AudiencePlan Open-Source Tools</title>
+  <meta name="description" content="Free 2027 official Google, YouTube, and Meta Ads ROI calculator for independent musicians. Verify Save-to-Listener Ratio, Streams per Listener, Cost per Engaged Save, and CPV inside Spotify for Artists and YouTube Studio." />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 680px; margin: 2rem auto; padding: 0 1rem; color: #111827; line-height: 1.5; }
-    h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
-    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; margin-top: 1rem; background: #f9fafb; }
-    label { display: block; font-weight: 600; margin-top: 0.75rem; font-size: 0.9rem; }
-    input { width: 100%; box-sizing: border-box; padding: 0.5rem; margin-top: 0.25rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
-    button { margin-top: 1rem; padding: 0.6rem 1.2rem; background: #111827; color: #ffffff; border: 0; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1rem; }
-    .metric { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 0.75rem; }
-    .metric span { display: block; font-size: 0.8rem; color: #6b7280; }
-    .metric strong { font-size: 1.15rem; }
-    .verdict { margin-top: 1rem; padding: 0.75rem; border-radius: 6px; background: #eef2ff; font-weight: 500; }
-    footer { margin-top: 1.5rem; font-size: 0.85rem; color: #4b5563; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #F4F7F5;
+      color: #10241B;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #165B3F; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid #D7E7DF;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #E8F3ED;
+      border: 1px solid #C6E0D3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #10241B;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #486658;
+      font-weight: 500;
+    }
+    .topbar-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-suite {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #165B3F;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .pill-trust {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #E8F3ED;
+      border: 1px solid #C6E0D3;
+      color: #165B3F;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+    }
+    .page-intro {
+      margin-bottom: 22px;
+    }
+    .page-intro h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      color: #0E231A;
+      letter-spacing: -0.025em;
+    }
+    .page-intro p {
+      margin: 0;
+      color: #486658;
+      font-size: 0.96rem;
+      max-width: 780px;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #D7E7DF;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(22, 91, 63, 0.06), 0 1px 3px rgba(16, 36, 27, 0.04);
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #EAF2EE;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #10241B;
+    }
+    .panel-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #165B3F;
+      background: #E8F3ED;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #486658;
+      margin-bottom: 8px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .preset-btn {
+      appearance: none;
+      border: 1px solid #C8DDD2;
+      background: #F4F7F5;
+      color: #165B3F;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover {
+      background: #E8F3ED;
+      border-color: #165B3F;
+    }
+    .preset-btn.active {
+      background: #165B3F;
+      color: #FFFFFF;
+      border-color: #165B3F;
+    }
+
+    .platform-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #F4F7F5;
+      border: 1px solid #D7E7DF;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 18px;
+    }
+    .toggle-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #486658;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toggle-btn.active {
+      background: #FFFFFF;
+      color: #165B3F;
+      box-shadow: 0 2px 6px rgba(22, 91, 63, 0.12);
+    }
+
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #1E3A2D;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-prefix {
+      position: absolute;
+      left: 12px;
+      font-weight: 600;
+      color: #5C7A6B;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CBE0D5;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #10241B;
+      background: #FCFDFC;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input.has-prefix {
+      padding-left: 26px;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #165B3F;
+      box-shadow: 0 0 0 3px rgba(22, 91, 63, 0.14);
+      background: #FFFFFF;
+    }
+    .field-hint {
+      font-size: 0.75rem;
+      color: #5C7A6B;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #165B3F 0%, #0F442E 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .hero-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #BFE2D0;
+      margin-bottom: 4px;
+    }
+    .hero-value {
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .health-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+    .health-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6EE7B7;
+      flex-shrink: 0;
+    }
+    .health-dot.medium { background: #FDE047; }
+    .health-dot.low { background: #FCA5A5; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: #FCFDFC;
+      border: 1px solid #D7E7DF;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #486658;
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: #10241B;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: #5C7A6B;
+      margin-top: 2px;
+    }
+
+    .benchmark-box {
+      background: #E8F3ED;
+      border: 1px solid #C6E0D3;
+      border-radius: 12px;
+      padding: 15px 16px;
+      color: #143F2C;
+    }
+    .benchmark-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #165B3F;
+      margin: 0 0 6px;
+    }
+    .benchmark-box p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: #1E4D38;
+    }
+
+    .action-bar {
+      margin-top: 22px;
+      background: #FFFFFF;
+      border: 1px solid #D7E7DF;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 24px rgba(22, 91, 63, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: #165B3F;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid #165B3F;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: #0F442E;
+      text-decoration: none;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: #165B3F;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1.5px solid #165B3F;
+      transition: background 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background: #E8F3ED;
+      text-decoration: none;
+    }
+    .ref-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 880px) {
+      .grid-two { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .fields-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .card, .action-bar { padding: 18px; }
+    }
   </style>
 </head>
 <body>
-  <h1>Spotify &amp; YouTube Official Ad ROI Calculator</h1>
-  <p>Calculate Save-to-Listener Ratio, Streams per Listener, and Cost per Engaged Save using Spotify for Artists and YouTube Studio campaign data.</p>
-
-  <div class="card">
-    <label for="spend">Ad Spend (USD)</label>
-    <input id="spend" type="number" min="0" step="0.01" value="150" />
-
-    <label for="listeners">Unique Listeners / Viewers</label>
-    <input id="listeners" type="number" min="1" step="1" value="1200" />
-
-    <label for="streams">Total Streams / Views</label>
-    <input id="streams" type="number" min="0" step="1" value="2880" />
-
-    <label for="saves">Track Saves / Library Adds</label>
-    <input id="saves" type="number" min="0" step="1" value="300" />
-
-    <button id="calcBtn" type="button">Calculate Metrics</button>
-
-    <div class="metrics">
-      <div class="metric"><span>Save-to-Listener</span><strong id="saveRate">25.0%</strong></div>
-      <div class="metric"><span>Streams / Listener</span><strong id="streamsPerListener">2.40x</strong></div>
-      <div class="metric"><span>Cost / Save</span><strong id="costPerSave">$0.50</strong></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="13" width="4.5" height="8" rx="1.5" fill="#165B3F" />
+            <rect x="9.75" y="8" width="4.5" height="13" rx="1.5" fill="#165B3F" />
+            <rect x="16.5" y="3" width="4.5" height="18" rx="1.5" fill="#165B3F" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">AudiencePlan Open-Source Tools</div>
+          <div class="brand-sub">100% Official Ads • Zero Bots • Tech N Byte LTD (UK #14248407)</div>
+        </div>
+      </div>
+      <div class="topbar-badges">
+        <span class="pill-suite">2027 Official Google &amp; Meta Ads ROI Suite</span>
+        <span class="pill-trust">First-Party Verified Analytics</span>
+      </div>
     </div>
-    <div class="verdict" id="verdict">Healthy engagement: meets both >= 20% Save-to-Listener and >= 2.0x Streams/Listener benchmarks.</div>
-  </div>
+  </header>
 
-  <footer>
-    Methodology reference: <a href="https://audienceplan.com/blog/measure-spotify-youtube-music-promotion-roi-2027" rel="noopener noreferrer">Measuring Spotify &amp; YouTube Music Promotion ROI (2027)</a>
-  </footer>
+  <main class="container">
+    <section class="page-intro">
+      <h1>Spotify &amp; YouTube Official Ad ROI Calculator (2027)</h1>
+      <p>Model real listener acquisition efficiency, Save-to-Listener Ratio, Streams per Listener, and Cost per Engaged Save using verified metrics from Spotify for Artists and YouTube Studio.</p>
+    </section>
+
+    <div class="grid-two">
+      <section class="card" aria-label="Campaign Inputs">
+        <div class="panel-header">
+          <h2 class="panel-title">Campaign Inputs</h2>
+          <span class="panel-tag">Live Auto-Calc</span>
+        </div>
+
+        <span class="section-label">Quick Presets</span>
+        <div class="presets">
+          <button type="button" class="preset-btn" data-preset="starter">Starter Plan ($79/mo)</button>
+          <button type="button" class="preset-btn" data-preset="indie">Indie Single ($250)</button>
+          <button type="button" class="preset-btn" data-preset="full">Full Release ($500)</button>
+        </div>
+
+        <span class="section-label">Campaign Platform</span>
+        <div class="platform-toggle" role="group" aria-label="Campaign Platform">
+          <button type="button" class="toggle-btn active" id="plat-spotify" aria-pressed="true">Spotify + Meta Ads</button>
+          <button type="button" class="toggle-btn" id="plat-youtube" aria-pressed="false">YouTube Official Google Ads</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field">
+            <label for="spend">Official Ad Spend (USD)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="spend" class="has-prefix" type="number" min="0" step="1" value="150" />
+            </div>
+            <span class="field-hint">Google/YouTube or Meta budget</span>
+          </div>
+
+          <div class="field">
+            <label for="listeners" id="listeners-label">Unique Listeners / Viewers</label>
+            <input id="listeners" type="number" min="0" step="1" value="1200" />
+            <span class="field-hint" id="listeners-hint">Spotify for Artists unique listeners</span>
+          </div>
+
+          <div class="field">
+            <label for="streams" id="streams-label">Total Streams / Views</label>
+            <input id="streams" type="number" min="0" step="1" value="2880" />
+            <span class="field-hint" id="streams-hint">Verified organic + ad streams</span>
+          </div>
+
+          <div class="field">
+            <label for="saves" id="saves-label">Track Saves / Library Adds</label>
+            <input id="saves" type="number" min="0" step="1" value="300" />
+            <span class="field-hint" id="saves-hint">Playlist adds or video engagements</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Live Analytics Dashboard">
+        <div class="panel-header">
+          <h2 class="panel-title">Live Analytics Dashboard</h2>
+          <span class="panel-tag" id="platform-badge">Spotify + Meta Ads</span>
+        </div>
+
+        <div class="hero-banner">
+          <div>
+            <div class="hero-label" id="hero-label">Save-to-Listener Ratio</div>
+            <div class="hero-value" id="save-ratio">25.0%</div>
+          </div>
+          <div class="health-pill">
+            <span class="health-dot" id="health-dot"></span>
+            <span id="health-status">Release Radar &amp; Discover Weekly Ready</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpi-streams-label">Streams / Listener</div>
+            <div class="kpi-val" id="streams-per-listener">2.40x</div>
+            <div class="kpi-sub">Target &gt;= 2.00x repeat intent</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Cost per Engaged Save</div>
+            <div class="kpi-val" id="cost-per-save">$0.50</div>
+            <div class="kpi-sub">Ad spend divided by saves</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Effective CPV / Stream</div>
+            <div class="kpi-val" id="cpv-stream">$0.052</div>
+            <div class="kpi-sub">Cost per verified play</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Est. Algorithmic Lift</div>
+            <div class="kpi-val" id="algo-lift">High</div>
+            <div class="kpi-sub" id="algo-sub">Strong fan retention signal</div>
+          </div>
+        </div>
+
+        <div class="benchmark-box">
+          <h3 class="benchmark-title">YouTube Studio &amp; Spotify for Artists Benchmark Box</h3>
+          <p id="benchmark-copy">A <strong>&gt;= 20% Save Rate</strong> paired with <strong>&gt;= 2.0x Streams/Listener</strong> signals genuine Tier-1 fan discovery (US, UK, CA, AU) rather than passive background skips. Verify every click and stream directly inside Spotify for Artists and YouTube Studio (Traffic Sources &gt; YouTube Advertising).</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="action-bar" aria-label="Official Campaign Actions and Guides">
+      <div class="cta-group">
+        <a class="btn-primary" href="https://audienceplan.com/spotify-promotion" target="_blank" rel="noopener noreferrer">Launch Official Spotify Ads ($79/mo)</a>
+        <a class="btn-secondary" href="https://audienceplan.com/youtube-promotion" target="_blank" rel="noopener noreferrer">Official YouTube Google Ads</a>
+      </div>
+      <nav class="ref-links" aria-label="2027 Official Ads Guides">
+        <a href="https://audienceplan.com/blog/how-to-run-youtube-ads-for-music-videos-2027" target="_blank" rel="noopener noreferrer">YouTube Ads 2027 Guide</a>
+        <a href="https://audienceplan.com/blog/measure-spotify-youtube-music-promotion-roi-2027" target="_blank" rel="noopener noreferrer">ROI Methodology Guide</a>
+        <a href="https://audienceplan.com/blog/official-ads-music-promotion-evaluation-checklist-2027" target="_blank" rel="noopener noreferrer">Official Ads Checklist</a>
+      </nav>
+    </section>
+  </main>
 
   <script>
-    function calculate() {
-      const spend = Math.max(0, parseFloat(document.getElementById('spend').value) || 0);
-      const listeners = Math.max(1, parseFloat(document.getElementById('listeners').value) || 1);
-      const streams = Math.max(0, parseFloat(document.getElementById('streams').value) || 0);
-      const saves = Math.max(0, parseFloat(document.getElementById('saves').value) || 0);
+    (function () {
+      var presets = {
+        starter: { spend: 79, listeners: 650, streams: 1430, saves: 145 },
+        indie: { spend: 250, listeners: 2100, streams: 5250, saves: 546 },
+        full: { spend: 500, listeners: 4500, streams: 12150, saves: 1260 }
+      };
 
-      const savePct = (saves / listeners) * 100;
-      const spl = streams / listeners;
-      const cps = saves > 0 ? spend / saves : 0;
+      var platform = "spotify";
+      var spendEl = document.getElementById("spend");
+      var listenersEl = document.getElementById("listeners");
+      var streamsEl = document.getElementById("streams");
+      var savesEl = document.getElementById("saves");
 
-      document.getElementById('saveRate').textContent = savePct.toFixed(1) + '%';
-      document.getElementById('streamsPerListener').textContent = spl.toFixed(2) + 'x';
-      document.getElementById('costPerSave').textContent = saves > 0 ? '$' + cps.toFixed(2) : 'N/A';
+      var saveRatioEl = document.getElementById("save-ratio");
+      var healthDotEl = document.getElementById("health-dot");
+      var healthStatusEl = document.getElementById("health-status");
+      var splEl = document.getElementById("streams-per-listener");
+      var cpsEl = document.getElementById("cost-per-save");
+      var cpvEl = document.getElementById("cpv-stream");
+      var algoLiftEl = document.getElementById("algo-lift");
+      var algoSubEl = document.getElementById("algo-sub");
 
-      let msg = 'Needs optimization: check ad targeting or creative hook.';
-      if (savePct >= 20 && spl >= 2.0) {
-        msg = 'Healthy engagement: meets both >= 20% Save-to-Listener and >= 2.0x Streams/Listener benchmarks.';
-      } else if (savePct >= 20 || spl >= 2.0) {
-        msg = 'Partial benchmark match: one core engagement signal is strong; review retention or save CTA.';
+      var platSpotifyBtn = document.getElementById("plat-spotify");
+      var platYoutubeBtn = document.getElementById("plat-youtube");
+      var platformBadgeEl = document.getElementById("platform-badge");
+      var listenersHintEl = document.getElementById("listeners-hint");
+      var streamsHintEl = document.getElementById("streams-hint");
+      var savesHintEl = document.getElementById("saves-hint");
+      var benchmarkCopyEl = document.getElementById("benchmark-copy");
+
+      var presetBtns = document.querySelectorAll(".preset-btn");
+
+      function setPlatform(mode) {
+        platform = mode;
+        var isSpotify = mode === "spotify";
+        platSpotifyBtn.classList.toggle("active", isSpotify);
+        platYoutubeBtn.classList.toggle("active", !isSpotify);
+        platSpotifyBtn.setAttribute("aria-pressed", String(isSpotify));
+        platYoutubeBtn.setAttribute("aria-pressed", String(!isSpotify));
+        platformBadgeEl.textContent = isSpotify ? "Spotify + Meta Ads" : "YouTube Official Google Ads";
+
+        if (isSpotify) {
+          listenersHintEl.textContent = "Spotify for Artists unique listeners";
+          streamsHintEl.textContent = "Verified organic + ad streams";
+          savesHintEl.textContent = "Library saves & playlist adds";
+          benchmarkCopyEl.innerHTML = "A <strong>&gt;= 20% Save Rate</strong> paired with <strong>&gt;= 2.0x Streams/Listener</strong> signals genuine Tier-1 fan discovery (US, UK, CA, AU) rather than passive background skips. Verify every click and stream directly inside Spotify for Artists and Meta Ads Manager.";
+        } else {
+          listenersHintEl.textContent = "YouTube Studio unique viewers";
+          streamsHintEl.textContent = "Official YouTube Ad & organic views";
+          savesHintEl.textContent = "Likes, playlist saves & new subscribers";
+          benchmarkCopyEl.innerHTML = "A <strong>&gt;= 20% Engagement-to-Viewer Rate</strong> paired with <strong>&gt;= 2.0x Views/Viewer</strong> confirms real fan watch intent from In-Feed Video Discovery &amp; In-Stream campaigns. Verify directly inside YouTube Studio (Traffic Sources &gt; YouTube Advertising).";
+        }
+        recalculate();
       }
-      document.getElementById('verdict').textContent = msg;
-    }
-    document.getElementById('calcBtn').addEventListener('click', calculate);
-    calculate();
+
+      function clearActivePreset() {
+        presetBtns.forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+      }
+
+      function recalculate() {
+        var spend = Math.max(0, parseFloat(spendEl.value) || 0);
+        var listeners = Math.max(0, parseFloat(listenersEl.value) || 0);
+        var streams = Math.max(0, parseFloat(streamsEl.value) || 0);
+        var saves = Math.max(0, parseFloat(savesEl.value) || 0);
+
+        var saveRate = listeners > 0 ? (saves / listeners) * 100 : 0;
+        var spl = listeners > 0 ? streams / listeners : 0;
+        var cps = saves > 0 ? spend / saves : 0;
+        var cpv = streams > 0 ? spend / streams : 0;
+
+        saveRatioEl.textContent = saveRate.toFixed(1) + "%";
+        splEl.textContent = spl.toFixed(2) + "x";
+        cpsEl.textContent = saves > 0 ? "$" + cps.toFixed(2) : "$0.00";
+        cpvEl.textContent = streams > 0 ? "$" + cpv.toFixed(3) : "$0.000";
+
+        healthDotEl.classList.remove("medium", "low");
+
+        if (saveRate >= 20 && spl >= 2.0) {
+          algoLiftEl.textContent = "High";
+          algoSubEl.textContent = "Strong fan retention signal";
+          healthStatusEl.textContent = platform === "spotify"
+            ? "Release Radar & Discover Weekly Ready"
+            : "YouTube Suggested & Home Feed Ready";
+        } else if (saveRate >= 12 || spl >= 1.5) {
+          algoLiftEl.textContent = "Medium";
+          algoSubEl.textContent = "Steady discovery momentum";
+          healthDotEl.classList.add("medium");
+          healthStatusEl.textContent = "Growing Momentum (Optimize Targeting)";
+        } else {
+          algoLiftEl.textContent = "Needs Hook Fix";
+          algoSubEl.textContent = "Test stronger 15s creative hook";
+          healthDotEl.classList.add("low");
+          healthStatusEl.textContent = "Below 20% Benchmark (Refine Hook)";
+        }
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-preset");
+          var p = presets[key];
+          if (!p) return;
+          spendEl.value = p.spend;
+          listenersEl.value = p.listeners;
+          streamsEl.value = p.streams;
+          savesEl.value = p.saves;
+          clearActivePreset();
+          btn.classList.add("active");
+          recalculate();
+        });
+      });
+
+      [spendEl, listenersEl, streamsEl, savesEl].forEach(function (input) {
+        input.addEventListener("input", function () {
+          clearActivePreset();
+          recalculate();
+        });
+      });
+
+      platSpotifyBtn.addEventListener("click", function () { setPlatform("spotify"); });
+      platYoutubeBtn.addEventListener("click", function () { setPlatform("youtube"); });
+
+      recalculate();
+    })();
   </script>
 </body>
 </html>
