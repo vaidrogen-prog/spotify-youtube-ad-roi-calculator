@@ -438,6 +438,65 @@
       .fields-grid, .kpi-grid { grid-template-columns: 1fr; }
       .card, .action-bar { padding: 18px; }
     }
+    .embed-card {
+      margin-top: 22px;
+      background: #FFFFFF;
+      border: 1px solid #D7E7DF;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(22, 91, 63, 0.05);
+    }
+    .embed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .embed-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #10241B;
+    }
+    .embed-desc {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      color: #486658;
+    }
+    .embed-code {
+      width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #10241B;
+      background: #F4F7F5;
+      border: 1px solid #CBE0D5;
+      border-radius: 10px;
+      padding: 12px 14px;
+      resize: vertical;
+    }
+    .embed-code:focus {
+      outline: none;
+      border-color: #165B3F;
+      box-shadow: 0 0 0 3px rgba(22, 91, 63, 0.14);
+    }
+    .embed-actions {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .embed-copy-btn {
+      cursor: pointer;
+    }
+    .embed-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #165B3F;
+    }
   </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Spotify & YouTube Official Ad ROI Calculator (2027)","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://vaidrogen-prog.github.io/spotify-youtube-ad-roi-calculator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"AudiencePlan (Tech N Byte LTD, UK #14248407)","url":"https://audienceplan.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a healthy Spotify Save-to-Listener ratio for official ad campaigns?","acceptedAnswer":{"@type":"Answer","text":"A healthy Spotify Save-to-Listener ratio for official ad campaigns is 20% or higher (>=20%), which indicates genuine listener intent and strong algorithmic discovery potential inside Spotify for Artists."}},{"@type":"Question","name":"How can artists verify real Google and YouTube Ads traffic in YouTube Studio without bots or passwords?","acceptedAnswer":{"@type":"Answer","text":"Artists can verify real traffic directly inside YouTube Studio under Reach and Traffic Sources by checking YouTube advertising views and Cost per View (CPV), without ever sharing account passwords or using automated bots."}}]}]}</script></head>
 <body>
@@ -580,6 +639,19 @@
         <a href="https://audienceplan.com/blog/official-ads-music-promotion-evaluation-checklist-2027" target="_blank" rel="noopener noreferrer">Official Ads Checklist</a>
       </nav>
     </section>
+    <section class="embed-card" aria-label="Copy Free Embed Code (For Music Blogs)">
+      <div class="embed-header">
+        <h2 class="embed-title">Copy Free Embed Code (For Music Blogs)</h2>
+        <span class="panel-tag">Free Blog Widget</span>
+      </div>
+      <p class="embed-desc">Add this live 2027 Spotify and YouTube Official Ad ROI Calculator to your music blog, artist guide, or studio resource page with one click.</p>
+      <textarea id="embed-snippet" class="embed-code" rows="3" readonly aria-label="Free embed iframe HTML snippet">&lt;iframe src=&quot;https://vaidrogen-prog.github.io/spotify-youtube-ad-roi-calculator/&quot; title=&quot;Spotify &amp; YouTube Official Ad ROI Calculator (2027)&quot; width=&quot;100%&quot; height=&quot;760&quot; style=&quot;border:1px solid #D7E7DF;border-radius:16px;overflow:hidden;&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin-top:8px;text-align:center;&quot;&gt;&lt;a href=&quot;https://audienceplan.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Powered by AudiencePlan Official Ads&lt;/a&gt;&lt;/p&gt;</textarea>
+      <div class="embed-actions">
+        <button type="button" class="btn-primary embed-copy-btn" id="copy-embed-btn">Copy Embed Code</button>
+        <span class="embed-status" id="copy-embed-status" aria-live="polite">Includes dofollow attribution link to AudiencePlan</span>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -707,6 +779,40 @@
       platYoutubeBtn.addEventListener("click", function () { setPlatform("youtube"); });
 
       recalculate();
+      var embedSnippetEl = document.getElementById("embed-snippet");
+      var copyEmbedBtn = document.getElementById("copy-embed-btn");
+      var copyEmbedStatusEl = document.getElementById("copy-embed-status");
+
+      if (embedSnippetEl && copyEmbedBtn) {
+        copyEmbedBtn.addEventListener("click", function () {
+          var code = embedSnippetEl.value;
+          function showCopied() {
+            copyEmbedBtn.textContent = "Copied Embed Code!";
+            if (copyEmbedStatusEl) {
+              copyEmbedStatusEl.textContent = "Copied to clipboard. Paste into any music blog HTML block.";
+            }
+            setTimeout(function () {
+              copyEmbedBtn.textContent = "Copy Embed Code";
+              if (copyEmbedStatusEl) {
+                copyEmbedStatusEl.textContent = "Includes dofollow attribution link to AudiencePlan";
+              }
+            }, 3000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(showCopied).catch(function () {
+              embedSnippetEl.focus();
+              embedSnippetEl.select();
+              document.execCommand("copy");
+              showCopied();
+            });
+          } else {
+            embedSnippetEl.focus();
+            embedSnippetEl.select();
+            document.execCommand("copy");
+            showCopied();
+          }
+        });
+      }
     })();
   </script>
 </body>
