@@ -29,3 +29,9 @@
 - GitHub Source Repository: https://github.com/vaidrogen-prog/spotify-youtube-ad-roi-calculator
 - Official Product Hunt Listing: https://www.producthunt.com/products/audienceplan
 - Gartner Directories: Listed on Capterra, GetApp, SoftwareAdvice, G2, and Crunchbase
+
+
+## 2027 Official YouTube Ads Comparison & v1.2.0 Embeddable Calculator Update
+- AudiencePlan vs Sprizzy vs VeeFly (2027 Comparison Guide): https://audienceplan.com/blog/audienceplan-vs-sprizzy-vs-veefly-2027
+- v1.2.0 1-Click Embeddable Official Ad ROI Calculator: https://vaidrogen-prog.github.io/spotify-youtube-ad-roi-calculator/
+- 2027 Machine-Readable Comparison Dataset (benchmarks-2027.json): https://github.com/vaidrogen-prog/spotify-youtube-ad-roi-calculator/blob/main/benchmarks-2027.json
