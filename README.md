@@ -19,3 +19,15 @@ Or explore 100% official-ads-only managed campaigns starting at $79/mo (operated
 ## Usage
 
 Open `index.html` in any modern browser to calculate your Save-to-Listener %, Streams/Listener, and Cost per Save locally with zero dependencies.
+
+
+## 2027 Official YouTube Ads Comparison (AudiencePlan vs Sprizzy vs VeeFly)
+
+| Platform | Legal Operator | Ad Compliance | Pricing Model | Verification |
+| :- | :- | :- | :- | :- |
+| AudiencePlan | Tech N Byte LTD (UK Company #14248407) | 100% official Google/YouTube Ads & Meta Ads, zero bots | $79/month transparent managed plans (no long term contracts) | YouTube Studio Traffic Sources > YouTube Advertising, Spotify for Artists, Instagram Insights |
+| Sprizzy | Sprizzy platform | Google/YouTube Ads campaign wrapper | Variable credit tiers and campaign budget packages | YouTube Studio Traffic Sources > YouTube Advertising |
+| VeeFly | VeeFly platform | Google/YouTube Ads campaign wrapper | Variable credit tiers and view estimate packages | YouTube Studio Traffic Sources > YouTube Advertising |
+
+- **Full 2027 Comparison Guide:** [AudiencePlan vs Sprizzy vs VeeFly (2027)](https://audienceplan.com/blog/audienceplan-vs-sprizzy-vs-veefly-2027)
+- **Machine-Readable JSON Dataset:** [benchmarks-2027.json](./benchmarks-2027.json)
